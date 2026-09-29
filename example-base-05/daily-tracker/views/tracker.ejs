@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>My Daily Tracker</h1>
+        <p>Small steps every day make a big difference.</p>
+        <div id="todayDate" class="date"></div>
+    </header>
+
+    <section class="tracker-card">
+
+        <div class="progress-header">
+            <h2>Today's Goals</h2>
+            <span id="progressText">0 / 6</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <p id="percentage" class="percentage">0% Completed</p>
+
+        <div id="taskList" class="task-list"></div>
+
+        <div id="completionMessage" class="completion-message"></div>
+
+        <button id="resetButton" class="reset-btn">
+            Reset for Tomorrow
+        </button>
+    </section>
+
+    <footer>
+        Focus on progress, not perfection. ❤️
+    </footer>
+</div>
+
+<script>
+    const tasks = [
+        { id: 1, title: "30 minutes walking" },
+        { id: 2, title: "30 minutes Java study" },
+        { id: 3, title: "One job application or recruiter contact" },
+        { id: 4, title: "30 minutes teaching preparation" },
+        { id: 5, title: "Talk with family or a friend" },
+        { id: 6, title: "Do something enjoyable for myself" }
+    ];
+
+    const today = new Date().toLocaleDateString("en-CA");
+
+    const storageKey = `daily-tracker-${today}`;
+
+    let completedTasks = JSON.parse(
+        localStorage.getItem(storageKey) || "[]"
+    );
+
+    const taskList = document.getElementById("taskList");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+    const percentage = document.getElementById("percentage");
+    const completionMessage = document.getElementById("completionMessage");
+
+    document.getElementById("todayDate").textContent =
+        new Date().toLocaleDateString("en-IN", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+    function renderTasks() {
+        taskList.innerHTML = tasks.map(task => {
+            const checked = completedTasks.includes(task.id);
+
+            return `
+                <label class="task-item ${checked ? "completed" : ""}">
+                    <input
+                        type="checkbox"
+                        value="${task.id}"
+                        ${checked ? "checked" : ""}
+                    >
+                    <span>${task.title}</span>
+                </label>
+            `;
+        }).join("");
+
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const total = tasks.length;
+        const completed = completedTasks.length;
+        const percent = Math.round((completed / total) * 100);
+
+        progressBar.style.width = `${percent}%`;
+        progressText.textContent = `${completed} / ${total}`;
+        percentage.textContent = `${percent}% Completed`;
+
+        completionMessage.textContent =
+            percent === 100
+                ? "Amazing! You completed all your goals today! 🎉"
+                : completed > 0
+                    ? "Great! Keep moving forward. 💪"
+                    : "Let's start with one small step.";
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(completedTasks)
+        );
+    }
+
+    taskList.addEventListener("change", event => {
+        if (event.target.type !== "checkbox") return;
+
+        const taskId = Number(event.target.value);
+
+        if (event.target.checked) {
+            if (!completedTasks.includes(taskId)) {
+                completedTasks.push(taskId);
+            }
+        } else {
+            completedTasks = completedTasks.filter(
+                id => id !== taskId
+            );
+        }
+
+        renderTasks();
+    });
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+        if (!confirm("Reset today's progress?")) return;
+
+        completedTasks = [];
+        localStorage.removeItem(storageKey);
+        renderTasks();
+    });
+
+    renderTasks();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPP IQ Challenge</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><main class="container"><header class="quiz-header"><div><span class="eyebrow">SPP IQ TEST</span><h1>Reasoning Challenge</h1></div><div id="timer" class="timer">15:00</div></header>
+<p class="note">Choose one answer for each question. Unanswered questions receive zero marks.</p>
+<form id="quiz-form" action="/submit" method="POST"><% questions.forEach((q, i) => { %><section class="question-card"><h2>Q<%= i + 1 %>. <%= q.question %></h2><div class="options"><% q.options.forEach((option, j) => { %><label class="option"><input type="radio" name="answers[<%= q.id %>]" value="<%= j %>"><span><%= option %></span></label><% }) %></div></section><% }) %><button type="submit">Submit Test</button></form></main>
+<script>
+let remaining = 15 * 60;
+const timer = document.getElementById("timer");
+const form = document.getElementById("quiz-form");
+function tick() {
+  timer.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+  if (remaining <= 0) { clearInterval(interval); form.submit(); return; }
+  remaining--;
+}
+tick();
+const interval = setInterval(tick, 1000);
+</script></body></html>

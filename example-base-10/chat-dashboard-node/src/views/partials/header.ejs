@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · ChatGPT Archive</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark">C</span>
+      <span><strong>Chat Archive</strong><small>Snapshot explorer</small></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="<%= active === 'dashboard' ? 'active' : '' %>" href="/"><span>▦</span> Overview</a>
+      <a class="<%= active === 'snapshots' ? 'active' : '' %>" href="/#snapshots"><span>▤</span> Snapshots</a>
+      <a class="<%= active === 'search' ? 'active' : '' %>" href="/search"><span>⌕</span> Search messages</a>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="live-dot"></span> Local data source
+      <small>Read-only dashboard</small>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">CHATGPT ARCHIVE <span>/</span> <%= title.toUpperCase() %></div>
+      <form class="top-search" action="/search" method="get">
+        <span>⌕</span>
+        <input name="q" placeholder="Search conversations and messages…" aria-label="Search">
+        <kbd>ENTER</kbd>
+      </form>
+    </header>
+    <div class="content">

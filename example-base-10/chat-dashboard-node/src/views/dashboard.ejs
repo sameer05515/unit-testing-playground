@@ -1,0 +1,149 @@
+<%- include('partials/header', { title, active }) %>
+<section class="page-heading">
+  <div>
+    <div class="eyebrow">YOUR CONVERSATION DATA</div>
+    <h1>Snapshot overview</h1>
+    <p>Explore processed ChatGPT exports, conversations, messages and activity.</p>
+  </div>
+  <div class="heading-chip"><span class="live-dot"></span> Data loaded locally</div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <div class="stat-top"><span>Configured snapshots</span><span class="stat-icon purple">▤</span></div>
+    <div class="stat-value"><%= formatNumber(overview.configuredCount) %></div>
+    <div class="stat-foot"><strong><%= overview.processedCount %></strong> processed in this archive</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top"><span>Conversations</span><span class="stat-icon blue">☷</span></div>
+    <div class="stat-value"><%= formatNumber(overview.totalConversations) %></div>
+    <div class="stat-foot">Across processed snapshots</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top"><span>Total messages</span><span class="stat-icon green">✉</span></div>
+    <div class="stat-value"><%= formatNumber(overview.totalMessages) %></div>
+    <div class="stat-foot"><strong><%= formatNumber(overview.totalUserMessages) %></strong> user · <%= formatNumber(overview.totalAssistantMessages) %> assistant</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top"><span>Active dates</span><span class="stat-icon orange">◷</span></div>
+    <div class="stat-value"><%= formatNumber(overview.dateLabels.length) %></div>
+    <div class="stat-foot">Dates with user messages</div>
+  </article>
+</section>
+
+<section class="chart-grid">
+  <article class="panel chart-panel">
+    <div class="panel-heading">
+      <div><h2>User activity</h2><p>User messages by date across processed snapshots</p></div>
+      <span class="subtle-tag">DATEWISE</span>
+    </div>
+    <div class="chart-wrap"><canvas id="activityChart"></canvas></div>
+  </article>
+  <article class="panel distribution-panel">
+    <div class="panel-heading"><div><h2>Message distribution</h2><p>By author</p></div></div>
+    <div class="donut-wrap"><canvas id="authorChart"></canvas></div>
+    <div class="legend-list">
+      <span><i class="legend-dot user"></i>User <b><%= formatNumber(overview.authorCounts.User) %></b></span>
+      <span><i class="legend-dot assistant"></i>ChatGPT <b><%= formatNumber(overview.authorCounts.ChatGPT) %></b></span>
+      <% if (overview.authorCounts.Other) { %><span><i class="legend-dot other"></i>Other <b><%= formatNumber(overview.authorCounts.Other) %></b></span><% } %>
+    </div>
+  </article>
+</section>
+
+<section class="panel" id="snapshots">
+  <div class="panel-heading section-heading">
+    <div><h2>Snapshots</h2><p><%= overview.processedCount %> of <%= overview.configuredCount %> configured snapshots have output folders in this ZIP.</p></div>
+    <span class="subtle-tag"><%= overview.snapshots.length %> RECORDS</span>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>SNAPSHOT</th><th>SLUG</th><th>CONVERSATIONS</th><th>MESSAGES</th><th>STATUS</th><th></th></tr></thead>
+      <tbody>
+      <% overview.snapshots.forEach(snapshot => { %>
+        <tr>
+          <td><div class="primary-cell"><span class="file-icon">▤</span><span><strong><%= snapshot.id || 'Snapshot' %></strong><small><%= (snapshot.location || '').split(/[\\/]/).pop() %></small></span></div></td>
+          <td><span class="slug"><%= snapshot.slug %></span></td>
+          <td><%= formatNumber(snapshot.convCount) %></td>
+          <td><%= formatNumber(snapshot.totalMsgCount) %></td>
+          <td><span class="status <%= snapshot.processed ? 'done' : 'pending' %>"><i></i><%= snapshot.processed ? 'Processed' : 'Not in archive' %></span></td>
+          <td><% if (snapshot.processed) { %><a class="table-link" href="/snapshots/<%= encodeURIComponent(snapshot.slug) %>">Explore →</a><% } else { %><span class="muted">—</span><% } %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div><h2>Data consistency checks</h2><p>Cross-checks between message.json, messageContentsMap.json, qNa.json and datewiseMessages.json.</p></div>
+    <span class="subtle-tag">QUALITY</span>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>SNAPSHOT</th><th>MESSAGES</th><th>MAP ENTRIES</th><th>USER MSGS</th><th>Q&A KEYS</th><th>DUPLICATE IDS</th></tr></thead>
+      <tbody>
+      <% overview.consistency.forEach(row => { %>
+        <tr>
+          <td><strong><%= row.slug %></strong></td>
+          <td><%= formatNumber(row.messages) %></td>
+          <td><%= formatNumber(row.contentsMapEntries) %></td>
+          <td><%= formatNumber(row.userMessages) %></td>
+          <td><%= formatNumber(row.qnaQuestions) %></td>
+          <td><span class="status <%= row.duplicateMessageIds ? 'pending' : 'done' %>"><i></i><%= row.duplicateMessageIds %></span></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+  const dateLabels = <%- JSON.stringify(overview.dateLabels) %>;
+  const dateValues = <%- JSON.stringify(overview.dateValues) %>;
+  const authorCounts = <%- JSON.stringify(overview.authorCounts) %>;
+
+  new Chart(document.getElementById('activityChart'), {
+    type: 'line',
+    data: {
+      labels: dateLabels,
+      datasets: [{
+        label: 'User messages',
+        data: dateValues,
+        borderColor: '#8b7cff',
+        backgroundColor: 'rgba(139,124,255,.12)',
+        fill: true,
+        tension: .35,
+        pointRadius: 1.5,
+        pointHoverRadius: 5
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 8, color: '#7f8aa3' } },
+        y: { beginAtZero: true, grid: { color: 'rgba(148,163,184,.12)' }, ticks: { color: '#7f8aa3', precision: 0 } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('authorChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['User', 'ChatGPT', 'Other'],
+      datasets: [{
+        data: [authorCounts.User, authorCounts.ChatGPT, authorCounts.Other],
+        backgroundColor: ['#8b7cff', '#39c6a5', '#f5a65b'],
+        borderWidth: 0,
+        hoverOffset: 5
+      }]
+    },
+    options: {
+      cutout: '76%',
+      plugins: { legend: { display: false } },
+      maintainAspectRatio: false
+    }
+  });
+</script>
+<%- include('partials/footer') %>

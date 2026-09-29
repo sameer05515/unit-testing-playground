@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><title><%= pageTitle %> | SPP IQ Test</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><%- include("partials-header") %>
+<main class="container narrow">
+  <div class="heading"><div><h1><%= pageTitle %></h1><p>Enter the question and its four answer options.</p></div><a class="button" href="/admin/questions">Back to question bank</a></div>
+  <section class="card">
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form method="post" action="<%= question && question.id ? '/admin/questions/' + question.id : '/admin/questions' %>" class="question-editor">
+      <label>Question text<textarea name="prompt" rows="3" required minlength="8"><%= question ? question.prompt : '' %></textarea></label>
+      <div class="form-grid">
+        <label>Option A<input name="option_a" required value="<%= question ? question.option_a : '' %>"></label>
+        <label>Option B<input name="option_b" required value="<%= question ? question.option_b : '' %>"></label>
+        <label>Option C<input name="option_c" required value="<%= question ? question.option_c : '' %>"></label>
+        <label>Option D<input name="option_d" required value="<%= question ? question.option_d : '' %>"></label>
+      </div>
+      <div class="form-grid">
+        <label>Correct answer<select name="correct_option" required><% ['A','B','C','D'].forEach(k => { %><option value="<%= k %>" <%= question && question.correct_option===k ? 'selected' : '' %>><%= k %></option><% }) %></select></label>
+        <label>Difficulty<select name="difficulty" required><% ['easy','medium','hard'].forEach(k => { %><option value="<%= k %>" <%= question && question.difficulty===k ? 'selected' : (!question && k==='medium' ? 'selected' : '') %>><%= k.charAt(0).toUpperCase()+k.slice(1) %></option><% }) %></select></label>
+        <label>Category<input name="category" required value="<%= question ? question.category : '' %>" placeholder="e.g. Number Series"></label>
+      </div>
+      <label>Answer explanation<textarea name="explanation" rows="3" required><%= question ? question.explanation : '' %></textarea></label>
+      <div class="form-actions"><button class="primary">Save question</button><a class="button" href="/admin/questions">Cancel</a></div>
+    </form>
+  </section>
+</main></body></html>

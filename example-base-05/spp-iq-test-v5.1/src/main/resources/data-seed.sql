@@ -1,0 +1,16 @@
+INSERT INTO questions(prompt,option_a,option_b,option_c,option_d,correct_option,explanation,difficulty,category) VALUES
+('What comes next: 2, 4, 8, 16, ?','24','30','32','34','C','Each number is multiplied by 2.','easy','Number Series'),
+('Find the odd one out.','Apple','Mango','Carrot','Banana','C','Carrot is commonly treated as a vegetable; the others are fruits.','easy','Classification'),
+('If CAT is coded as DBU, how is DOG coded?','EPH','EOG','FPH','DPH','A','Each letter is shifted one position forward.','easy','Coding'),
+('A is taller than B. B is taller than C. Who is shortest?','A','B','C','Cannot say','C','The order is A > B > C.','easy','Logic'),
+('What is 15% of 200?','15','20','30','35','C','0.15 × 200 = 30.','easy','Numerical'),
+('What comes next: 3, 6, 11, 18, 27, ?','36','38','40','42','B','Differences are 3, 5, 7, 9, then 11; 27 + 11 = 38.','medium','Number Series'),
+('If all Zibs are Lums and all Lums are Naks, which is definitely true?','All Naks are Zibs','All Zibs are Naks','No Zibs are Naks','Some Lums are not Naks','B','The subset relationship is Zibs ⊆ Lums ⊆ Naks.','medium','Deductive Logic'),
+('A clock shows 3:15. What is the smaller angle between its hands?','0°','7.5°','15°','22.5°','B','Minute hand is at 90°; hour hand is at 97.5°. Difference is 7.5°.','medium','Spatial'),
+('If 5 machines make 5 parts in 5 minutes, how long do 100 machines take to make 100 parts?','5 minutes','20 minutes','100 minutes','500 minutes','A','Each machine makes one part in five minutes, so 100 machines make 100 parts in five minutes.','medium','Reasoning'),
+('Choose the missing number: 4, 9, 19, 39, ?','59','69','79','89','C','Multiply by 2 and add 1: 39 × 2 + 1 = 79.','medium','Number Series'),
+('A, B, C, D sit in a row. A is left of B; C is right of B; D is left of A. What is the order?','D A B C','A D B C','D B A C','C B A D','A','D is left of A, A is left of B, and C is right of B.','hard','Arrangement'),
+('A number is increased by 20% and then decreased by 20%. Net change?','No change','4% decrease','4% increase','2% decrease','B','1.2 × 0.8 = 0.96, which is a 4% decrease.','hard','Numerical'),
+('If the day before yesterday was Monday, what day will it be the day after tomorrow?','Thursday','Friday','Saturday','Sunday','C','Day before yesterday Monday means today Wednesday; day after tomorrow is Saturday.','hard','Verbal Logic'),
+('Find the next term: 1, 4, 10, 22, 46, ?','82','90','94','96','C','Each term is previous × 2 + 2; 46 × 2 + 2 = 94.','hard','Number Series'),
+('Three boxes are labelled Apples, Oranges, and Mixed. All labels are wrong. You may pick one fruit from one box. Which box should you pick from to identify all boxes?','Apples','Oranges','Mixed','Any box','C','Since every label is wrong, the box labelled Mixed contains only one fruit type. One pick identifies it, then the other two follow by elimination.','hard','Deductive Logic');

@@ -1,0 +1,46 @@
+CREATE TABLE IF NOT EXISTS users (
+  id BIGSERIAL PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS questions (
+  id BIGSERIAL PRIMARY KEY,
+  prompt TEXT NOT NULL,
+  option_a TEXT NOT NULL,
+  option_b TEXT NOT NULL,
+  option_c TEXT NOT NULL,
+  option_d TEXT NOT NULL,
+  correct_option CHAR(1) NOT NULL CHECK (correct_option IN ('A','B','C','D')),
+  explanation TEXT NOT NULL,
+  difficulty VARCHAR(10) NOT NULL CHECK (difficulty IN ('easy','medium','hard')),
+  category VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS attempts (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  difficulty VARCHAR(10) NOT NULL CHECK (difficulty IN ('easy','medium','hard')),
+  score INTEGER NOT NULL DEFAULT 0,
+  total_questions INTEGER NOT NULL CHECK (total_questions > 0),
+  duration_seconds INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS attempt_questions (
+  id BIGSERIAL PRIMARY KEY,
+  attempt_id BIGINT NOT NULL REFERENCES attempts(id) ON DELETE CASCADE,
+  question_id BIGINT NOT NULL REFERENCES questions(id),
+  selected_option CHAR(1),
+  is_correct BOOLEAN NOT NULL,
+  UNIQUE (attempt_id, question_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_attempts_user_created
+  ON attempts(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_questions_difficulty
+  ON questions(difficulty);
+CREATE INDEX IF NOT EXISTS idx_attempt_questions_attempt
+  ON attempt_questions(attempt_id);

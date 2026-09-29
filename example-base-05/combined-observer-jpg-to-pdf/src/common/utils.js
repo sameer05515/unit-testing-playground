@@ -226,12 +226,16 @@ const folder_names = [
   // "Trikaldev-Kaali-Khopdi",
   // "crookbond-aur-pret-dada",
   // "bankelal-aur-ikhshamani",
-  "nagraj-kaali-maut"
+  //"nagraj-kaali-maut",
+  //"scd-aaya-chumba",
+  //"scd-shitaan",
+  //"gamraj-bolo-mere-aaka",
+  "fighter-toads-businessman"
 ];
 
 const comic_folder_and_file_name = folder_names[folder_names.length - 1];
 
-const WATCH_DIRECTORY = "C:\\Users\\preme\\OneDrive\\Desktop\\DUMP\\watch-directory";
+const WATCH_DIRECTORY = "D:\\DUMP\\watch-directory";
 const OUTPUT_DIRECTORY = `D:\\Prem\\comic-images\\${comic_folder_and_file_name}`;
 
 // Input folder configurations

@@ -1,0 +1,24 @@
+<%- include('partials/header', { title, active }) %>
+<section class="page-heading">
+  <div>
+    <a class="back-link" href="/snapshots/<%= encodeURIComponent(conversation.meta.slug) %>">← Back to <%= conversation.meta.slug %></a>
+    <div class="eyebrow">CONVERSATION · <%= conversation.messages.length %> MESSAGES</div>
+    <h1><%= conversation.conversation.title || 'Untitled conversation' %></h1>
+    <p>Created <%= formatDate(conversation.conversation.createdOn) %> · Updated <%= formatDate(conversation.conversation.updatedOn) %></p>
+  </div>
+</section>
+<section class="chat-thread">
+  <% conversation.messages.forEach((message, index) => { %>
+    <article class="message-card <%= message.isUserMessage ? 'from-user' : 'from-assistant' %>">
+      <div class="message-head">
+        <span class="author-avatar <%= message.isUserMessage ? 'user-avatar' : 'assistant-avatar' %>"><%= message.isUserMessage ? 'P' : '✦' %></span>
+        <strong><%= message.author || 'Unknown' %></strong>
+        <time><%= formatDate(message.createdOn) %></time>
+        <span class="message-number">#<%= index + 1 %></span>
+      </div>
+      <pre class="message-content"><%= typeof message.content === 'string' ? message.content : JSON.stringify(message.content, null, 2) %></pre>
+      <div class="message-id">ID: <%= message.id %></div>
+    </article>
+  <% }) %>
+</section>
+<%- include('partials/footer') %>

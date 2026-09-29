@@ -1,0 +1,28 @@
+<%- include('partials/header', { title, active }) %>
+<section class="page-heading">
+  <div><div class="eyebrow">ARCHIVE SEARCH</div><h1>Search messages</h1><p>Search message content across all processed snapshots.</p></div>
+</section>
+<section class="panel">
+  <form class="search-large" action="/search" method="get">
+    <span>⌕</span>
+    <input name="q" value="<%= query %>" placeholder="Try a phrase, technology or question…" autofocus>
+    <button type="submit">Search archive</button>
+  </form>
+  <% if (query.length >= 2) { %>
+    <div class="results-caption"><%= results.length %> result(s) shown for <strong>“<%= query %>”</strong> (maximum 100)</div>
+    <% if (!results.length) { %><div class="empty-state">No matching messages found in processed snapshots.</div><% } %>
+    <div class="search-results">
+      <% results.forEach(result => { %>
+        <a class="result-card" href="/snapshots/<%= encodeURIComponent(result.slug) %>/conversations/<%= encodeURIComponent(result.conversationId) %>">
+          <div class="result-meta"><span class="slug"><%= result.slug %></span><span><%= result.author %></span><span><%= formatDate(result.createdOn) %></span></div>
+          <strong><%= result.conversationTitle %></strong>
+          <p><%= result.excerpt %></p>
+          <span class="result-open">Open conversation →</span>
+        </a>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">Enter at least two characters to search message content.</div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

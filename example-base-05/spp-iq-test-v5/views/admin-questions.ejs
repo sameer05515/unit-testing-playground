@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><title>Question Bank | SPP IQ Test</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><%- include("partials-header") %>
+<main class="container">
+  <div class="heading"><div><h1>Question bank</h1><p>Create, edit, search and deactivate quiz questions.</p></div><a class="button primary" href="/admin/questions/new">+ Create question</a></div>
+  <% if (message) { %><p class="success"><%= message %></p><% } %>
+  <section class="card">
+    <form method="get" action="/admin/questions" class="filter-form">
+      <input name="search" value="<%= search %>" placeholder="Search question or category">
+      <select name="difficulty"><option value="">All levels</option><option value="easy" <%= difficulty==='easy'?'selected':'' %>>Easy</option><option value="medium" <%= difficulty==='medium'?'selected':'' %>>Medium</option><option value="hard" <%= difficulty==='hard'?'selected':'' %>>Hard</option></select>
+      <button class="primary">Filter</button><a class="button" href="/admin/questions">Reset</a>
+    </form>
+    <div class="tablewrap"><table><thead><tr><th>ID</th><th>Question</th><th>Category</th><th>Level</th><th>Correct</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    <% if (!questions.length) { %><tr><td colspan="7">No questions found.</td></tr><% } %>
+    <% questions.forEach(q => { %><tr>
+      <td><%= q.id %></td><td class="question-cell"><%= q.prompt %></td><td><%= q.category %></td><td><%= q.difficulty %></td><td><%= q.correct_option %></td>
+      <td><span class="<%= q.is_active ? 'status-active' : 'status-inactive' %>"><%= q.is_active ? 'Active' : 'Inactive' %></span></td>
+      <td><div class="actions"><a class="button small" href="/admin/questions/<%= q.id %>/edit">Edit</a><form method="post" action="/admin/questions/<%= q.id %>/toggle" onsubmit="return confirm('Change this question status?')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="button small"><%= q.is_active ? 'Deactivate' : 'Activate' %></button></form></div></td>
+    </tr><% }) %>
+    </tbody></table></div>
+  </section>
+</main></body></html>
