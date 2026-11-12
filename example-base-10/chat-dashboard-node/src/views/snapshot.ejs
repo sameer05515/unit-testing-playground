@@ -1,0 +1,51 @@
+<%- include('partials/header', { title, active }) %>
+<section class="page-heading">
+  <div>
+    <a class="back-link" href="/">← All snapshots</a>
+    <div class="eyebrow">SNAPSHOT <%= snapshot.meta.order %></div>
+    <h1><%= snapshot.meta.slug %> <span class="slug-inline"><%= snapshot.meta.id %></span></h1>
+    <p class="path-text"><%= snapshot.meta.location %></p>
+  </div>
+  <span class="status done"><i></i> Processed</span>
+</section>
+
+<section class="stats-grid compact-stats">
+  <article class="stat-card"><div class="stat-top"><span>Conversations</span><span class="stat-icon blue">☷</span></div><div class="stat-value"><%= formatNumber(snapshot.index.convCount) %></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Messages</span><span class="stat-icon green">✉</span></div><div class="stat-value"><%= formatNumber(snapshot.totalMessages) %></div></article>
+  <article class="stat-card"><div class="stat-top"><span>User messages</span><span class="stat-icon purple">◉</span></div><div class="stat-value"><%= formatNumber(snapshot.userMessages) %></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Active dates</span><span class="stat-icon orange">◷</span></div><div class="stat-value"><%= formatNumber(snapshot.dateCount) %></div></article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading section-heading">
+    <div><h2>Conversations</h2><p>Showing <%= snapshot.conversations.length %> of <%= formatNumber(snapshot.filteredCount) %> matching conversations · <%= formatNumber(snapshot.totalConversations) %> total</p></div>
+    <form class="inline-search" method="get" action="/snapshots/<%= encodeURIComponent(snapshot.meta.slug) %>">
+      <input name="q" value="<%= search %>" placeholder="Search title or ID…">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="conversation-list">
+    <% if (!snapshot.conversations.length) { %>
+      <div class="empty-state">No conversations matched your search.</div>
+    <% } %>
+    <% snapshot.conversations.forEach(conversation => { %>
+      <a class="conversation-row" href="/snapshots/<%= encodeURIComponent(snapshot.meta.slug) %>/conversations/<%= encodeURIComponent(conversation.id) %>">
+        <span class="conversation-avatar">✦</span>
+        <span class="conversation-main">
+          <strong><%= conversation.title || 'Untitled conversation' %></strong>
+          <small><%= shortId(conversation.id) %> · Updated <%= formatDate(conversation.updatedOn) %></small>
+        </span>
+        <span class="conversation-count"><b><%= formatNumber(conversation.msgCount) %></b><small>messages</small></span>
+        <span class="row-arrow">→</span>
+      </a>
+    <% }) %>
+  </div>
+  <% if (snapshot.pagination.totalPages > 1) { %>
+    <div class="pagination">
+      <% if (page > 1) { %><a href="?page=<%= page - 1 %>&q=<%= encodeURIComponent(search) %>">← Previous</a><% } else { %><span></span><% } %>
+      <span>Page <%= page %> of <%= snapshot.pagination.totalPages %></span>
+      <% if (page < snapshot.pagination.totalPages) { %><a href="?page=<%= page + 1 %>&q=<%= encodeURIComponent(search) %>">Next →</a><% } else { %><span></span><% } %>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

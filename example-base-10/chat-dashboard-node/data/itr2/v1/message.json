@@ -1,0 +1,29 @@
+[ {
+  "id" : "aaa24da2-7c61-4fee-a66f-7fd7beb67568",
+  "author" : "User",
+  "isUserMessage" : true,
+  "createdOn" : "2024-04-22T01:09:43.358Z",
+  "updatedOn" : null,
+  "convId" : "2f5f8fd1-4562-4c18-839c-a332a39650d5"
+}, {
+  "id" : "90d67ff2-2950-410f-aa36-ff8bc9e13180",
+  "author" : "ChatGPT",
+  "isUserMessage" : false,
+  "createdOn" : "2024-04-22T01:09:44.158Z",
+  "updatedOn" : null,
+  "convId" : "2f5f8fd1-4562-4c18-839c-a332a39650d5"
+}, {
+  "id" : "aaa29624-abf5-45ab-9d4b-11ae45effa88",
+  "author" : "User",
+  "isUserMessage" : true,
+  "createdOn" : "2024-04-22T01:10:34.474Z",
+  "updatedOn" : null,
+  "convId" : "2f5f8fd1-4562-4c18-839c-a332a39650d5"
+}, {
+  "id" : "5c111906-300c-4991-9f4d-e70c1ff52a85",
+  "author" : "ChatGPT",
+  "isUserMessage" : false,
+  "createdOn" : "2024-04-22T01:10:42.636Z",
+  "updatedOn" : null,
+  "convId" : "2f5f8fd1-4562-4c18-839c-a332a39650d5"
+} ]
