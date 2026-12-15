@@ -227,7 +227,10 @@ const folder_names = [
   // "crookbond-aur-pret-dada",
   // "bankelal-aur-ikhshamani",
   //"nagraj-kaali-maut",
-  "scd-aaya-chumba"
+  //"scd-aaya-chumba",
+  //"scd-shitaan",
+  //"gamraj-bolo-mere-aaka",
+  "fighter-toads-businessman"
 ];
 
 const comic_folder_and_file_name = folder_names[folder_names.length - 1];
