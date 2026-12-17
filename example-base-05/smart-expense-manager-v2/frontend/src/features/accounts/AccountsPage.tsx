@@ -114,7 +114,7 @@ export default function AccountsPage() {
     }
   }
 
-  const totalOpeningBalance = accounts\n    .filter((account) => account.currency === "INR")\n    .reduce((total, account) => total + Number(account.openingBalance), 0);
+  const totalOpeningBalance = accounts.filter((account) => account.currency === "INR").reduce((total, account) => total + Number(account.openingBalance), 0);
 
   return (
     <section>
