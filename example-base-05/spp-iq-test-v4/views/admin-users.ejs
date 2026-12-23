@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>User Management | SPP IQ Test</title><link rel="stylesheet" href="/css/style.css"></head><body><%- include("partials-header") %>
+<main class="container"><div class="heading"><div><h1>User management</h1><p>Manage roles and reset account passwords.</p></div></div>
+<% if(message){ %><p class="success"><%= message %></p><% } %>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Security setup</th><th>Change role</th><th>Admin password reset</th></tr></thead><tbody>
+<% users.forEach(u=>{ %><tr><td><%= u.name %></td><td><%= u.email %></td><td><strong><%= u.role %></strong></td><td><%= u.security_questions_count %>/3</td>
+<td><% if(Number(u.id)!==Number(user.id)){ %><form method="post" action="/admin/users/<%= u.id %>/role" class="inline-form"><select name="role"><option value="user" <%= u.role==='user'?'selected':'' %>>User</option><option value="admin" <%= u.role==='admin'?'selected':'' %>>Admin</option></select><button class="button small">Save</button></form><% } else { %><span class="muted">Current account</span><% } %></td>
+<td><form method="post" action="/admin/users/<%= u.id %>/reset-password" class="inline-form" onsubmit="return confirm('Reset this user password?')"><input type="password" name="password" minlength="8" placeholder="New password" required><button class="button small">Reset</button></form></td></tr><% }) %>
+</tbody></table></div></section></main></body></html>
