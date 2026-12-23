@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><title>Security Audit | SPP IQ Test</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><%- include("partials-header") %><main class="container">
+<h1>Security audit log</h1><p class="muted">Latest 200 security and administration events. Passwords and security answers are never logged.</p>
+<section class="card"><div class="tablewrap"><table><thead><tr><th>Time</th><th>Event</th><th>Actor</th><th>Target</th><th>IP</th><th>Details</th></tr></thead><tbody>
+<% logs.forEach(log=>{ %><tr><td><%= new Date(log.created_at).toLocaleString() %></td><td><strong><%= log.event_type %></strong></td><td><%= log.actor_email || 'System/anonymous' %></td><td><%= log.target_email || '—' %></td><td><%= log.ip_address || '—' %></td><td><code><%= JSON.stringify(log.details || {}) %></code></td></tr><% }) %>
+<% if(!logs.length){ %><tr><td colspan="6">No audit events yet.</td></tr><% } %>
+</tbody></table></div></section></main></body></html>
