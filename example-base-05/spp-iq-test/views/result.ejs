@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IQ Test Result</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><main class="container"><span class="eyebrow">SPP IQ TEST</span><h1>Your Test Result</h1>
+<div class="score-panel"><strong><%= score %> / <%= total %></strong><span>Correct answers</span></div><p class="summary">Incorrect or unanswered: <%= total - score %></p><h2 class="review-title">Answer Review</h2>
+<% results.forEach((r, i) => { %><section class="question-card review-card"><h3>Q<%= i + 1 %>. <%= r.question %></h3>
+<p>Your answer: <strong><%= r.selectedAnswer >= 0 ? r.options[r.selectedAnswer] : "Not answered" %></strong></p><p>Correct answer: <strong><%= r.options[r.answer] %></strong></p>
+<span class="status <%= r.isCorrect ? 'correct' : 'incorrect' %>"><%= r.isCorrect ? "Correct" : "Incorrect" %></span><p class="explanation"><%= r.explanation %></p></section><% }) %>
+<a class="button-link" href="/">Take Test Again</a><p class="note">This score reflects performance on this short quiz only. It is not an IQ score.</p></main></body></html>
