@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:3001}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+spring:
+  application:
+    name: spp-iq-test
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/spp_iq_test}
+    username: ${DB_USERNAME:expense_user}
+    password: ${DB_PASSWORD:expense_password}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  session:
+    jdbc:
+      initialize-schema: always
+  thymeleaf:
+    cache: false
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+app:
+  recovery:
+    email-limit: 5
+    email-window-minutes: 15
+    ip-limit: 10
+    ip-window-minutes: 15
+    answer-limit: 5
+    lockout-minutes: 30
