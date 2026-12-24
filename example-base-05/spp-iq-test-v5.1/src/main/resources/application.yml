@@ -22,6 +22,7 @@ spring:
   session:
     jdbc:
       initialize-schema: always
+      schema: classpath:org/springframework/session/jdbc/schema-postgresql.sql
   thymeleaf:
     cache: false
   mvc:
