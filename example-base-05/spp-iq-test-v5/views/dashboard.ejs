@@ -1,1 +1,96 @@
-<!doctype html><html><head><title>Dashboard | SPP IQ Test</title><link rel="stylesheet" href="/css/style.css"></head><body><%- include("partials-header") %><main class="container"><div class="heading"><div><h1>Hello, <%= user.name %> 👋</h1><p>Your reasoning practice overview</p></div><a class="button primary" href="/quiz/setup">Start a test</a></div><section class="stats"><article class="card"><span>Attempts</span><strong><%= summary.attempts %></strong></article><article class="card"><span>Average score</span><strong><%= summary.avg_percent %>%</strong></article><article class="card"><span>Best score</span><strong><%= Number(summary.best_percent).toFixed(1) %>%</strong></article><article class="card"><span>Questions answered</span><strong><%= summary.questions_seen %></strong></article></section><section class="grid"><article class="card"><h2>Performance by difficulty</h2><% if(!byDifficulty.length){ %><p>No attempts yet. Start your first test.</p><% } byDifficulty.forEach(x=>{ %><div class="barrow"><span><%= x.difficulty %></span><div class="bar"><i style="width:<%= x.avg_percent %>%"></i></div><b><%= x.avg_percent %>%</b></div><% }) %></article><article class="card"><h2>Category accuracy</h2><% if(!category.length){ %><p>Category analytics will appear after your first test.</p><% } category.forEach(x=>{ %><div class="barrow"><span><%= x.category %></span><div class="bar"><i style="width:<%= x.accuracy %>%"></i></div><b><%= x.accuracy %>%</b></div><% }) %></article></section><section class="card"><h2>Recent attempts</h2><% if(!recent.length){ %><p>No attempts yet.</p><% } else { %><div class="tablewrap"><table><tr><th>Date</th><th>Level</th><th>Score</th><th>Time</th></tr><% recent.forEach(a=>{ %><tr><td><%= a.created_at %></td><td><%= a.difficulty %></td><td><%= a.score %>/<%= a.total_questions %> (<%= Math.round(a.score*100/a.total_questions) %>%)</td><td><%= Math.floor(a.duration_seconds/60) %>m <%= a.duration_seconds%60 %>s</td></tr><% }) %></table></div><% } %></section><p class="muted">This is an informal reasoning practice tool, not a standardized IQ assessment.</p></main></body></html>
+<!doctype html>
+<html>
+
+<head>
+    <title>Dashboard | SPP IQ Test</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body><%- include("partials-header") %>
+        <main class="container">
+            <div class="heading">
+                <div>
+                    <h1>Hello, <%= user.name %> 👋</h1>
+                    <p>Your reasoning practice overview</p>
+                </div><a class="button primary" href="/quiz/setup">Start a test</a>
+            </div>
+            <section class="stats">
+                <article class="card"><span>Attempts</span><strong>
+                        <%= summary.attempts %>
+                    </strong></article>
+                <article class="card"><span>Average score</span><strong>
+                        <%= summary.avg_percent %>%
+                    </strong></article>
+                <article class="card"><span>Best score</span><strong>
+                        <%= Number(summary.best_percent).toFixed(1) %>%
+                    </strong></article>
+                <article class="card"><span>Questions answered</span><strong>
+                        <%= summary.questions_seen %>
+                    </strong></article>
+            </section>
+            <section class="grid">
+                <article class="card">
+                    <h2>Performance by difficulty</h2>
+                    <% if(!byDifficulty.length){ %>
+                        <p>No attempts yet. Start your first test.</p>
+                        <% } byDifficulty.forEach(x=>{ %><div class="barrow"><span>
+                                    <%= x.difficulty %>
+                                </span>
+                                <div class="bar"><i style="width:<%= x.avg_percent %>%"></i></div><b>
+                                    <%= x.avg_percent %>%
+                                </b>
+                            </div>
+                            <% }) %>
+                </article>
+                <article class="card">
+                    <h2>Category accuracy</h2>
+                    <% if(!category.length){ %>
+                        <p>Category analytics will appear after your first test.</p>
+                        <% } category.forEach(x=>{ %><div class="barrow"><span>
+                                    <%= x.category %>
+                                </span>
+                                <div class="bar"><i style="width:<%= x.accuracy %>%"></i></div><b>
+                                    <%= x.accuracy %>%
+                                </b>
+                            </div>
+                            <% }) %>
+                </article>
+            </section>
+            <section class="card">
+                <h2>Recent attempts</h2>
+                <% if(!recent.length){ %>
+                    <p>No attempts yet.</p>
+                    <% } else { %>
+                        <div class="tablewrap">
+                            <table>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Level</th>
+                                    <th>Score</th>
+                                    <th>Time</th>
+                                </tr>
+                                <% recent.forEach(a=>{ %><tr>
+                                        <td>
+                                            <%= a.created_at %>
+                                        </td>
+                                        <td>
+                                            <%= a.difficulty %>
+                                        </td>
+                                        <td>
+                                            <%= a.score %>/<%= a.total_questions %> (<%=
+                                                        Math.round(a.score*100/a.total_questions) %>%)
+                                        </td>
+                                        <td>
+                                            <%= Math.floor(a.duration_seconds/60) %>m <%= a.duration_seconds%60 %>s
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </table>
+                        </div>
+                        <% } %>
+            </section>
+            <p class="muted">This is an informal reasoning practice tool, not a standardized IQ assessment.</p>
+        </main>
+</body>
+
+</html>
