@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b22" />
+  <title>Happy New Year 2027!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <main class="page">
+    <div class="top-label"><span class="sparkle">✦</span> A FRESH BEGINNING <span class="sparkle">✦</span></div>
+    <section class="greeting-card">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <p class="eyebrow">WISHING YOU A YEAR FULL OF</p>
+      <h1>Happy New<br><span>Year</span></h1>
+      <div class="year">2027</div>
+      <div class="gold-line"></div>
+      <p class="message">May your days be bright, your dreams grow bigger,<br class="desktop-only"> and every new beginning bring you closer to happiness.</p>
+      <p class="recipient">With warm wishes, <strong><%= name %></strong>!</p>
+      <div class="decor">✧ &nbsp; ✦ &nbsp; ✧</div>
+    </section>
+
+    <section class="wish-form">
+      <h2>Personalise your greeting</h2>
+      <p>Enter a name and create a greeting link to share.</p>
+      <form action="/" method="GET">
+        <input type="text" name="name" maxlength="40" placeholder="Enter a name" aria-label="Name">
+        <button type="submit">Create greeting <span>↗</span></button>
+      </form>
+      <button class="share-button" id="shareButton" type="button">Share this greeting</button>
+      <p class="share-status" id="shareStatus" role="status"></p>
+    </section>
+    <footer>Made with ✦ and good wishes for 2027</footer>
+  </main>
+  <script src="/js/fireworks.js"></script>
+  <script>
+    const shareButton = document.getElementById("shareButton");
+    const status = document.getElementById("shareStatus");
+    shareButton.addEventListener("click", async () => {
+      const shareData = { title: "Happy New Year 2027!", text: "Wishing you a wonderful year ahead!", url: window.location.href };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else {
+          await navigator.clipboard.writeText(window.location.href);
+          status.textContent = "Greeting link copied!";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") status.textContent = "Please copy the page URL to share.";
+      }
+    });
+  </script>
+</body>
+</html>
